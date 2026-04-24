@@ -1,0 +1,237 @@
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --border: #e4e7eb;
+  --text: #1f2933;
+  --muted: #9aa5b1;
+  --accent: #3b82f6;
+  --accent-soft: #dbeafe;
+  --today: #fde68a;
+  --danger: #ef4444;
+  --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 16px;
+  position: relative;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.nav-btn,
+.today-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nav-btn:hover,
+.today-btn:hover { background: var(--accent-soft); }
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekdays {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.weekdays div { text-align: center; padding: 6px 0; }
+
+.cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 92px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.05s ease;
+  box-shadow: var(--shadow);
+}
+
+.cell:hover { border-color: var(--accent); }
+.cell:active { transform: scale(0.99); }
+
+.cell.other-month { opacity: 0.45; }
+
+.cell.today .day-num {
+  background: var(--today);
+  color: #78350f;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.cell.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+.day-num {
+  font-weight: 600;
+  font-size: 0.9rem;
+  align-self: flex-start;
+}
+
+.dots {
+  margin-top: auto;
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.count {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 100%);
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -4px 0 12px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  z-index: 10;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.icon-btn:hover { color: var(--text); }
+
+.event-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.event-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.event-list .empty {
+  background: transparent;
+  color: var(--muted);
+  justify-content: center;
+  font-style: italic;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 8px;
+}
+
+.event-form {
+  display: flex;
+  gap: 8px;
+}
+
+.event-form input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.event-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.event-form button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.event-form button:hover { background: #2563eb; }
+
+@media (max-width: 640px) {
+  .cell { min-height: 64px; padding: 6px; }
+  .title { font-size: 1.1rem; }
+  .panel { width: 100%; }
+}
